@@ -4,7 +4,7 @@ The projection and coordinate transformations are adapted from the ``secsy``
 package by Karl Laundal (MIT licence), which implements the cubed-sphere
 equations of Ronchi, Iacono & Paolucci (1996).
 
-The main entry point is :func:`generate_cubed_sphere`.
+I just modified it to integrate into my framework.
 """
 
 import numpy as np

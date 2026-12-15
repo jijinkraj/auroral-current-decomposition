@@ -1,7 +1,6 @@
 """Set up divergence-free SECS on the cubed-sphere grid."""
 
 from __future__ import annotations
-
 import numpy as np
 import pandas as pd
 import xarray as xr

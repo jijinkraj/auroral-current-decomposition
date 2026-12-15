@@ -6,3 +6,7 @@ figures/
 
 # local script variant
 scripts/eq_current_vector_map_add_object.py
+scripts/eq_current_vector_map.py
+scripts/quiver_J.py
+scripts/pull_supmag_meter.py
+scripts/pull_sml.py

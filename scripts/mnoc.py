@@ -58,11 +58,11 @@ def mnoc(psi, n_modes, cell_area_m2=None):
     sqrt_weights = np.sqrt(weights)
     m = psi.shape[0]
     _, s, Vt = np.linalg.svd(psi * sqrt_weights, full_matrices=False)
-    eigvals_all = s ** 2 / m                              # descending
+    eigvals_all = s ** 2 / m                              
     k = min(n_modes, len(s))
     eigvals = eigvals_all[:k]
     X = Vt[:k].copy() / sqrt_weights
-    X *= np.sign(X[np.arange(k), np.abs(X).argmax(axis=1)])[:, None]  # largest element positive
+    X *= np.sign(X[np.arange(k), np.abs(X).argmax(axis=1)])[:, None]  
     T = psi @ (X * weights).T
     psi_modes = T.T[:, :, None] * X[:, None, :]
     power_fraction = eigvals / eigvals_all.sum()
@@ -70,11 +70,6 @@ def mnoc(psi, n_modes, cell_area_m2=None):
 
 
 def psi_to_current(psi):
-    """
-    psi: [n_time, n_space] or [n_time, n_lat, n_lon] (A): total field, one mode,
-         reconstruction, anything with time on the first axis.
-    Returns: [n_time] current (kA) = max - min of psi at each timestamp.
-    """
     flat = np.asarray(psi, dtype=float).reshape(len(psi), -1)
     return ((np.nanmax(flat, axis=1)- np.nanmin(flat, axis=1)) / 1000)
 

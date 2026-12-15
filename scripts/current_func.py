@@ -1,6 +1,5 @@
 """
 current_func.py
-
 Analytical stream function and current density for SECS basis functions.
 
     ψ_i(θ, φ) = −(1/4π) ln(1 − cos χ_i)        [A]
@@ -25,7 +24,6 @@ def _cos_chi(pole_colat, pole_lon, eval_colat, eval_lon):
 def get_psi(sec_df_loc, sec_amps, eval_loc, eval_grid, times):
     """
     ψ(t, eval) = Σ_i I_i(t) [−(1/4π) ln(1 − cos χ_i)]
-
     sec_amps : (ntimes, nsec) current amplitudes [A]
     Returns  : (ntimes, npred) current [A]
     """
@@ -57,10 +55,8 @@ def get_psi(sec_df_loc, sec_amps, eval_loc, eval_grid, times):
 def psi_to_J(psi, sec_df_loc, eval_loc):
     """
     J from ψ by solving for SECS amplitudes, then analytical J.
-
     J_E = −(1/r)       ∂ψ/∂θ    (A/m)
     J_N = −(1/r sinθ)  ∂ψ/∂φ    (A/m)
-
     psi     : (ntimes, npred) or (npred,) current [A]
     Returns : (ntimes, npred, 2) current density [A/m]
               [..., 0] = eastward, [..., 1] = northward
